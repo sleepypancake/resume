@@ -1,63 +1,72 @@
-import type { CSSProperties } from 'react';
-import type { Content, RichText as RichTextValue } from '../i18n';
-import { Reveal } from './Reveal';
+import { useMemo, useState } from 'react';
+import technologist from '../assets/technologist.png';
+import type { ContactLink } from '../config/contact';
+import { useIsPhone, useReducedMotion } from '../hooks/useMediaQuery';
+import type { Content } from '../i18n';
+import { RichText } from './RichText';
+import { TypedHeadline } from './TypedHeadline';
 import styles from './Hero.module.css';
 
 interface HeroProps {
   name: string;
   role: string;
   copy: Content['hero'];
-  facts: Content['facts'];
+  /** Phrases typed after the name. */
+  phrases: readonly string[];
+  links: readonly ContactLink[];
+  labels: Content['contact']['labels'];
 }
 
-function RichText({ value }: { value: RichTextValue }) {
-  return value.map((part, i) => (typeof part === 'string' ? part : <strong key={i}>{part.strong}</strong>));
-}
+export function Hero({ name, role, copy, phrases, links, labels }: HeroProps) {
+  const isPhone = useIsPhone();
+  const still = useReducedMotion();
+  const [run, setRun] = useState(0);
+  const [availability, location] = copy.status;
 
-export function Hero({ name, role, copy, facts }: HeroProps) {
+  // One line on wide screens, two on phones.
+  const lines = useMemo(() => {
+    const title = name ? [name, role].join(isPhone ? '\n' : ' — ') : role;
+    return [title, ...phrases.map((phrase) => (isPhone ? phrase.replace(' ', '\n') : phrase))];
+  }, [name, role, phrases, isPhone]);
+
   return (
-    <section id="top" className={styles.hero}>
-      <div className="container">
-        <p className={styles.printName}>
-          {name} — {role}
-        </p>
-
-        <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
-          {copy.status}
-        </p>
-
-        <h1 className={styles.headline}>
-          <span className={styles.line}>{copy.headline.plain}</span>
-          <span className={`${styles.line} ${styles.accent}`}>{copy.headline.accent}</span>
-        </h1>
-
-        <div className={styles.intro}>
-          <p className={styles.lead}>
-            <RichText value={copy.lead} />
+    <>
+      <section id="top" className={`container no-print ${styles.hero}`}>
+        <div className={styles.pair}>
+          <button type="button" className={styles.picture} aria-label={copy.replay} onClick={() => setRun(run + 1)}>
+            <img src={technologist} alt="" width="345" height="375" />
+          </button>
+          <TypedHeadline key={`${run}|${lines[0]}`} lines={lines} still={still} />
+          <p className={styles.status}>
+            <span>
+              <span className={styles.nowrap}>{availability} ·</span> <span className={styles.nowrap}>{location}</span>
+            </span>
           </p>
-          <div className={`${styles.actions} no-print`}>
-            <a className={styles.primary} href="#contact">
-              {copy.primaryCta}
-              <span aria-hidden="true">→</span>
-            </a>
-            <button type="button" className={styles.secondary} onClick={() => window.print()}>
-              {copy.printCta}
-            </button>
-          </div>
         </div>
+        <a className={styles.scroll} href="#experience">
+          {copy.scroll}
+        </a>
+      </section>
 
-        <Reveal>
-          <dl className={styles.facts}>
-            {facts.map((fact, i) => (
-              <div key={fact.label} className={styles.fact} style={{ '--i': i } as CSSProperties}>
-                <dt className={styles.factLabel}>{fact.label}</dt>
-                <dd className={styles.factValue}>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+      {/* On paper the first screen becomes a compact résumé header. */}
+      <div className={`print-only ${styles.print}`}>
+        <p className={styles.printName}>{name || role}</p>
+        <p className={styles.printRole}>
+          {name && `${role} · `}
+          {availability} · {location}
+        </p>
+        <p className={styles.printLinks}>
+          {links.map((link) => (
+            <a key={link.id} href={link.href}>
+              {link.external && `${labels[link.id]}: `}
+              {link.value}
+            </a>
+          ))}
+        </p>
+        <p className={styles.printLead}>
+          <RichText value={copy.lead} />
+        </p>
       </div>
-    </section>
+    </>
   );
 }

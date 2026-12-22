@@ -1,261 +1,124 @@
 .hero {
-  padding: clamp(56px, 10vw, 120px) 0 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(520px, calc(100vh - 108px), 800px);
+  height: clamp(520px, calc(100svh - 108px), 800px);
 }
 
-.printName {
-  display: none;
+/* Name and status together are exactly as tall as the picture. */
+.pair {
+  --status: clamp(14px, 1.9vw, 19px);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: start;
+  column-gap: 0.42em;
+  font-size: min(48px, max(20px, 4.8vw));
+}
+
+.picture {
+  grid-row: 1 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.picture img {
+  display: block;
+  width: 1.468em;
+  height: auto;
 }
 
 .status {
+  grid-column: 2;
+  display: flex;
+  margin-top: calc(0.67em - 1.04 * var(--status));
+}
+
+.status > span {
+  font-size: var(--status);
+  font-weight: 300;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: clamp(28px, 4vw, 44px);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  color: var(--ink-2);
+  min-height: 44px;
+  font-weight: 300;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
-.dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-}
-
-.dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px solid var(--ok);
-  opacity: 0;
-  animation: ping 2.4s var(--ease-out) infinite;
-}
-
-@keyframes ping {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
-.headline {
-  font-family: var(--font-serif);
-  font-size: clamp(44px, 8.4vw, 112px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-
-.line {
-  display: block;
-  animation: rise 1s var(--ease-out) both;
-}
-
-.line + .line {
-  animation-delay: 0.12s;
-}
-
-.accent {
-  font-style: italic;
+.scroll:hover {
   color: var(--accent);
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.25em);
-  }
-}
-
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 32px 64px;
-  margin-top: clamp(36px, 5vw, 56px);
-  animation: rise 1s var(--ease-out) 0.25s both;
-}
-
-.lead {
-  max-width: 600px;
-  font-size: clamp(17px, 1.6vw, 19px);
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-.lead strong {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
-}
-
-.primary {
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.primary span {
-  transition: transform 0.3s var(--ease-out);
-}
-
-.primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.primary:hover span {
-  transform: translateX(4px);
-}
-
-.secondary {
-  border: 1px solid var(--rule);
-  background: transparent;
-}
-
-.secondary:hover {
-  border-color: var(--ink);
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: clamp(56px, 8vw, 96px) 0 0;
-  border-top: 1px solid var(--rule);
-}
-
-.fact {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 6px;
-  padding: 24px 24px 8px 0;
-}
-
-.fact + .fact {
-  padding-left: 24px;
-  border-left: 1px solid var(--rule);
-}
-
-.factValue {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(40px, 5vw, 60px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: lining-nums;
-}
-
-.factLabel {
-  max-width: 22ch;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--ink-3);
-}
-
-@media (max-width: 860px) {
-  .intro {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .pair {
+    --status: clamp(14px, 3.9vw, 17px);
+    column-gap: 3vw;
   }
 
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .picture {
+    grid-row: 1;
   }
 
-  .fact:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
+  .picture img {
+    width: 15vw;
   }
 
-  .fact:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .line,
-  .intro {
-    animation: none;
-  }
-
-  .dot::after {
-    display: none;
-  }
-}
-
-@media print {
-  .hero {
-    padding-top: 0;
-  }
-
-  .printName {
-    display: block;
-    margin-bottom: 4mm;
-    font-family: var(--font-serif);
-    font-size: 16pt;
-  }
-
+  /* Centred under both the picture and the name, without widening them. */
   .status {
-    margin-bottom: 6mm;
+    grid-column: 1 / -1;
+    justify-content: center;
+    width: 0;
+    min-width: 100%;
+    margin-top: 18px;
   }
 
-  .headline {
-    font-size: 30pt;
+  .status > span {
+    flex: none;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
   }
+}
 
-  .line {
-    display: inline;
-    animation: none;
-  }
+.printName {
+  font-family: var(--font-display);
+  font-size: 24pt;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
 
-  .line + .line::before {
-    content: ' ';
-  }
+.printRole {
+  margin-top: 1.5mm;
+  font-size: 11.5pt;
+}
 
-  .intro {
-    margin-top: 5mm;
-    animation: none;
-  }
+.printLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  margin-top: 1.5mm;
+  color: var(--accent);
+}
 
-  .lead {
-    max-width: none;
-    font-size: 11pt;
-  }
-
-  .facts {
-    margin-top: 8mm;
-  }
-
-  .factValue {
-    font-size: 24pt;
-  }
+.printLead {
+  margin-top: 4mm;
 }

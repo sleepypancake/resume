@@ -5,8 +5,12 @@ export type Locale = (typeof LOCALES)[number];
 export type RichText = ReadonlyArray<string | { strong: string }>;
 
 export interface Fact {
-  value: string;
+  value: number;
+  prefix?: string;
+  suffix?: string;
   label: string;
+  /** The bar under the number: `total` ticks, with [from, to) filled in. */
+  scale: { total: number; from: number; to: number };
 }
 
 export interface Job {
@@ -14,18 +18,18 @@ export interface Job {
   company: string;
   role: string;
   summary: string;
-  highlights: readonly string[];
+  highlights: ReadonlyArray<string | RichText>;
+  /** Shown only in the printed / PDF version. */
   tags: readonly string[];
 }
 
+export type StrengthIcon = 'compass' | 'brick' | 'map' | 'plug' | 'engineer' | 'handshake';
+
 export interface Strength {
+  icon: StrengthIcon;
+  /** Also typed out in the hero; on phones it breaks at the first regular space. */
   title: string;
   text: string;
-}
-
-export interface SectionCopy {
-  eyebrow: string;
-  title: string;
 }
 
 /**
@@ -41,23 +45,23 @@ export interface Content {
     strengths: string;
     contact: string;
     language: string;
-    themeToLight: string;
-    themeToDark: string;
+    sections: string;
   };
   hero: {
-    status: string;
-    headline: { plain: string; accent: string };
+    status: readonly [availability: string, location: string];
+    /** Shown only in the printed / PDF version. */
     lead: RichText;
-    primaryCta: string;
-    printCta: string;
+    scroll: string;
+    replay: string;
   };
   facts: readonly Fact[];
-  experience: SectionCopy & { jobs: readonly Job[] };
-  integrations: SectionCopy & { items: readonly string[]; note: string };
-  strengths: SectionCopy & { items: readonly Strength[] };
-  contact: SectionCopy & {
+  experience: { title: string; jobs: readonly Job[] };
+  integrations: { title: string; items: readonly string[]; lead: string };
+  strengths: { title: string; items: readonly Strength[] };
+  contact: {
+    title: string;
     text: string;
     labels: { email: string; linkedin: string; phone: string; telegram: string };
   };
-  footer: { role: string; updated: string };
+  footer: { role: string; updated: string; farewell: string; printCta: string };
 }

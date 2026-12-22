@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
-import { Footer } from './components/Footer';
+import { Facts } from './components/Facts';
 import { Hero } from './components/Hero';
 import { Integrations } from './components/Integrations';
 import { Nav } from './components/Nav';
@@ -9,14 +9,13 @@ import { Section } from './components/Section';
 import { Strengths } from './components/Strengths';
 import { contactLinks, contactName } from './config/contact';
 import { useLocale } from './hooks/useLocale';
-import { useTheme } from './hooks/useTheme';
 import { content } from './i18n';
 
 export function App() {
   const [locale, setLocale] = useLocale();
-  const [theme, toggleTheme] = useTheme();
   const t = content[locale];
   const name = contactName(locale);
+  const phrases = useMemo(() => t.strengths.items.map((item) => item.title), [t]);
 
   useEffect(() => {
     document.title = name ? `${name} — ${t.meta.title}` : t.meta.title;
@@ -25,36 +24,37 @@ export function App() {
 
   return (
     <>
-      <Nav
-        name={name}
-        copy={t.nav}
-        locale={locale}
-        onLocaleChange={setLocale}
-        theme={theme}
-        onThemeToggle={toggleTheme}
-      />
+      <Nav name={name || t.footer.role} copy={t.nav} locale={locale} onLocaleChange={setLocale} />
 
       <main>
-        <Hero name={name} role={t.footer.role} copy={t.hero} facts={t.facts} />
+        <Hero
+          name={name}
+          role={t.footer.role}
+          copy={t.hero}
+          phrases={phrases}
+          links={contactLinks}
+          labels={t.contact.labels}
+        />
+        <Facts key={locale} facts={t.facts} />
 
-        <Section id="experience" index={1} eyebrow={t.experience.eyebrow} title={t.experience.title}>
+        <Section id="experience" title={t.experience.title}>
           <Experience jobs={t.experience.jobs} />
         </Section>
 
-        <Section id="track-record" index={2} eyebrow={t.integrations.eyebrow} title={t.integrations.title}>
-          <Integrations items={t.integrations.items} note={t.integrations.note} />
+        <Section id="track-record" title={t.integrations.title}>
+          <Integrations lead={t.integrations.lead} items={t.integrations.items} />
         </Section>
 
-        <Section id="strengths" index={3} eyebrow={t.strengths.eyebrow} title={t.strengths.title}>
+        <Section id="strengths" title={t.strengths.title}>
           <Strengths items={t.strengths.items} />
         </Section>
 
-        <Section id="contact" index={4} eyebrow={t.contact.eyebrow} title={t.contact.title}>
-          <Contact copy={t.contact} links={contactLinks} />
-        </Section>
+        <div className="no-print">
+          <Section id="contact" title={t.contact.title}>
+            <Contact copy={t.contact} footer={t.footer} links={contactLinks} />
+          </Section>
+        </div>
       </main>
-
-      <Footer name={name} role={t.footer.role} updated={t.footer.updated} />
     </>
   );
 }

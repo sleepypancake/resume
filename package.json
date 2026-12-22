@@ -4,6 +4,7 @@
   "private": true,
   "homepage": "https://sleepypancake.github.io/resume",
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },

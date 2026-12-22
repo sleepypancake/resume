@@ -12,12 +12,10 @@ export const en: Content = {
     strengths: 'Strengths',
     contact: 'Contact',
     language: 'Language',
-    themeToLight: 'Switch to light theme',
-    themeToDark: 'Switch to dark theme',
+    sections: 'Sections menu',
   },
   hero: {
-    status: 'Open to new roles · Based in Armenia · Remote',
-    headline: { plain: 'From roadmap', accent: 'to stable production.' },
+    status: ['Open to new roles', 'Based in Armenia · Remote'],
     lead: [
       'Delivery Lead with ',
       { strong: '6+ years in tech' },
@@ -27,18 +25,17 @@ export const en: Content = {
       { strong: '8 financial integrations' },
       ' with banks and technology partners.',
     ],
-    primaryCta: 'Get in touch',
-    printCta: 'Save as PDF',
+    scroll: 'Scroll down to learn more',
+    replay: 'Replay the intro',
   },
   facts: [
-    { value: '8', label: 'integrations with banks and partners shipped' },
-    { value: '~20', label: 'specialists in the stream, 11 direct reports' },
-    { value: '6+', label: 'years in tech' },
-    { value: '3+', label: 'years in fintech & crypto' },
+    { value: 6, suffix: '+', label: 'years in tech', scale: { total: 6, from: 0, to: 6 } },
+    { value: 3, suffix: '+', label: 'years in fintech & crypto', scale: { total: 6, from: 3, to: 6 } },
+    { value: 20, prefix: '~', label: 'specialists in the stream, 11 direct reports', scale: { total: 20, from: 0, to: 11 } },
+    { value: 8, label: 'integrations with banks and partners shipped', scale: { total: 8, from: 0, to: 8 } },
   ],
   experience: {
-    eyebrow: 'Experience',
-    title: 'From writing the frontend to owning delivery',
+    title: 'Experience',
     jobs: [
       {
         period: 'Feb 2023 — Dec 2026',
@@ -47,8 +44,8 @@ export const en: Content = {
         summary:
           'Joined as a frontend engineer and was promoted to own delivery for one of the core domains — assets and wallet.',
         highlights: [
-          'Led a stream of ~20 specialists across cross-functional teams, with 11 people under direct management.',
-          'Delivered 8 financial integrations with banks and banking-technology partners in a regulated environment.',
+          ['Led a stream of ', { strong: '~20 specialists' }, ' across cross-functional teams, with ', { strong: '11 people' }, ' under direct management.'],
+          ['Delivered ', { strong: '8 financial integrations' }, ' with banks and banking-technology partners in a regulated environment.'],
           'Built Scrum from scratch: planning, reviews, retrospectives, Definition of Ready and Definition of Done.',
           'Hired, grew and ran performance reviews for the team; owned release management for the domain.',
         ],
@@ -78,8 +75,7 @@ export const en: Content = {
     ],
   },
   integrations: {
-    eyebrow: 'Track record',
-    title: '8 financial integrations, live in production',
+    title: 'Track record',
     items: [
       'Banking partner integration',
       'Payment rail connection',
@@ -90,43 +86,47 @@ export const en: Content = {
       'Reconciliation pipeline',
       'Production go-live',
     ],
-    note: 'Each one was coordinated end to end with banks and technology partners, within the constraints of a regulated financial environment. Nothing shipped until engineering, product, business and the partner agreed on the same definition of “done”.',
+    lead: '8 financial integrations, live in production. Each one was coordinated end to end with banks and technology partners, within the constraints of a regulated financial environment.',
   },
   strengths: {
-    eyebrow: 'Strengths',
-    title: 'What I bring to a team',
+    title: 'Strengths',
     items: [
       {
+        icon: 'compass',
         title: 'Team leadership',
         text: 'Set priorities, unblock people and keep delivery predictable — even when scope shifts under partner or regulatory pressure.',
       },
       {
+        icon: 'brick',
         title: 'Process from zero',
         text: 'Built Scrum from scratch: planning, reviews, retros, DoR and DoD. The rhythm a team needs as it grows, without ceremony for its own sake.',
       },
       {
+        icon: 'map',
         title: 'Roadmap execution',
         text: 'Turn a roadmap into shipped product, sequencing work so the riskiest pieces get solved early rather than discovered late.',
       },
       {
+        icon: 'plug',
         title: 'External integrations',
         text: 'Run integrations directly with banks and partners — both the technical handshake and the relationship that keeps it moving.',
       },
       {
+        icon: 'engineer',
         title: 'Engineering background',
         text: 'Three years of hands-on frontend work. I speak the team’s language and can weigh estimates, architecture and technical risk myself.',
       },
       {
+        icon: 'handshake',
         title: 'Stakeholder alignment',
         text: 'Keep engineering, product, business and external partners on one page. Also hiring, onboarding and performance management.',
       },
     ],
   },
   contact: {
-    eyebrow: 'Contact',
-    title: 'Looking for my next team',
+    title: 'Contact',
     text: 'Open to Delivery Lead, Delivery Manager and Engineering Manager roles — in fintech or any product where shipping reliably matters. Telegram or email is the fastest way to reach me.',
     labels: { email: 'Email', linkedin: 'LinkedIn', phone: 'Phone', telegram: 'Telegram' },
   },
-  footer: { role: 'Delivery Lead', updated: 'Updated December 2026' },
+  footer: { role: 'Delivery Lead', updated: 'Updated December 2026', farewell: 'Let’s talk', printCta: 'Save as PDF' },
 };

@@ -1,88 +1,44 @@
 .section {
-  padding: clamp(56px, 9vw, 104px) 0 0;
+  padding-top: clamp(52px, 6.6vw, 88px);
+  padding-bottom: clamp(52px, 6.6vw, 88px);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 48px;
-}
-
-.aside {
-  position: sticky;
-  top: calc(var(--nav-h) + 28px);
-  align-self: start;
+.head {
+  --size: min(80px, max(6vw, min(36px, 9.4vw)));
   display: flex;
-  gap: 12px;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule-strong);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.index {
-  color: var(--accent);
-}
-
-.body {
-  padding-top: 14px;
-  border-top: 1px solid var(--rule-strong);
+  padding-top: calc(var(--size) * 0.3);
+  margin-bottom: calc(32px + var(--size) * 0.38);
 }
 
 .title {
-  max-width: 24ch;
-  margin-bottom: clamp(32px, 5vw, 56px);
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 4.2vw, 48px);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  position: relative;
+  padding: 0 0.06em;
+  font-family: var(--font-display);
+  font-size: var(--size);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
 
-@media (max-width: 860px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .aside {
-    position: static;
-    padding-top: 14px;
-  }
-
-  .body {
-    border-top: 0;
-    padding-top: 18px;
-  }
+.text {
+  position: relative;
 }
 
 @media print {
   .section {
-    padding-top: 10mm;
-    break-inside: avoid-page;
+    padding: 7mm 0 0;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .aside {
-    position: static;
-  }
-
-  .body {
-    border-top: 0;
-    padding-top: 8px;
+  .head {
+    padding-top: 0;
+    margin-bottom: 3mm;
+    break-after: avoid;
   }
 
   .title {
-    max-width: none;
-    margin-bottom: 6mm;
-    font-size: 20pt;
+    padding: 0;
+    font-size: 17pt;
+    letter-spacing: -0.02em;
   }
 }

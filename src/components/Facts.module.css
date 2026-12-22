@@ -1,0 +1,103 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(120px, 20%), 1fr));
+  gap: 36px clamp(16px, 3.4vw, 48px);
+  margin: 0;
+  padding-top: clamp(28px, 4vw, 56px);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.label {
+  max-width: 230px;
+  margin-top: 14px;
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.4;
+}
+
+.value {
+  margin: 0;
+  color: var(--accent);
+}
+
+/* Read by screen readers and used in print; the animated number is decoration. */
+.plain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  height: 1.3em;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7.6vw, 100px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.scale {
+  display: flex;
+  gap: clamp(2px, 0.3vw, 4px);
+  height: clamp(18px, 2vw, 26px);
+  margin-top: 4px;
+}
+
+.scale span {
+  flex: 1;
+  border-radius: 3px;
+  background: var(--highlight);
+  animation: tick 0.45s ease-out var(--delay) both;
+}
+
+.scale .filled {
+  background: var(--accent);
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scale span {
+    animation: none;
+  }
+}
+
+@media print {
+  .facts {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5mm;
+    padding: 5mm 0 0;
+  }
+
+  .number,
+  .scale {
+    display: none;
+  }
+
+  .plain {
+    position: static;
+    font-family: var(--font-display);
+    font-size: 20pt;
+    font-weight: 500;
+    line-height: 1.1;
+    clip-path: none;
+  }
+
+  .label {
+    margin-top: 0;
+    font-size: 9pt;
+  }
+}

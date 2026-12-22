@@ -1,5 +1,5 @@
 import type { Job } from '../i18n';
-import { Reveal } from './Reveal';
+import { RichText } from './RichText';
 import styles from './Experience.module.css';
 
 function Role({ value }: { value: string }) {
@@ -7,44 +7,32 @@ function Role({ value }: { value: string }) {
   if (!to) return value;
   return (
     <>
-      <span className={styles.roleFrom}>{from}</span>
-      <span className={styles.arrow} aria-label="to">
-        →
-      </span>
-      {to}
+      {from} → <span className={styles.nowrap}>{to}</span>
     </>
   );
 }
 
 export function Experience({ jobs }: { jobs: readonly Job[] }) {
-  return (
-    <ol className={styles.list}>
-      {jobs.map((job) => (
-        <li key={job.company} className={styles.item}>
-          <Reveal className={styles.job}>
-            <div className={styles.meta}>
-              <p className={styles.period}>{job.period}</p>
-              <p className={styles.company}>{job.company}</p>
-            </div>
-            <div>
-              <h3 className={styles.role}>
-                <Role value={job.role} />
-              </h3>
-              <p className={styles.summary}>{job.summary}</p>
-              <ul className={styles.highlights}>
-                {job.highlights.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              <ul className={styles.tags} aria-label="Skills">
-                {job.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </li>
-      ))}
-    </ol>
-  );
+  return jobs.map((job) => (
+    <article key={job.company} className={styles.job}>
+      <div className={styles.meta}>
+        <h3 className={styles.company}>{job.company}</h3>
+        <p className={styles.role}>
+          <Role value={job.role} />
+        </p>
+        <p className={styles.period}>{job.period}</p>
+      </div>
+      <div className={styles.body}>
+        <p className={styles.summary}>{job.summary}</p>
+        <ul className={styles.highlights}>
+          {job.highlights.map((line, i) => (
+            <li key={i}>
+              <RichText value={line} />
+            </li>
+          ))}
+        </ul>
+        <p className={`print-only ${styles.tags}`}>{job.tags.join(' · ')}</p>
+      </div>
+    </article>
+  ));
 }

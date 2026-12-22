@@ -1,0 +1,48 @@
+.headline {
+  position: relative;
+  display: grid;
+  align-items: start;
+  min-width: 0;
+  /* Lines the tops of the capitals up with the top of the picture. */
+  margin-top: -0.274em;
+  font-family: var(--font-display);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: pre;
+}
+
+.ghost,
+.typed {
+  grid-area: 1 / 1;
+}
+
+.ghost {
+  visibility: hidden;
+  padding-right: 0.2em;
+}
+
+.typed {
+  position: relative;
+  justify-self: start;
+}
+
+.selected {
+  --over-end: -0.1em;
+  position: absolute;
+  inset: 0 -0.12em;
+}
+
+.text {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .headline {
+    align-self: center;
+    margin-top: 0;
+    font-size: 6.8vw;
+    line-height: 1.25;
+  }
+}

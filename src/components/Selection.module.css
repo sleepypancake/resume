@@ -1,0 +1,108 @@
+/* Sizes are in em, so the handles scale with the text they wrap. */
+.selection {
+  --line: max(2px, 0.026em);
+  --knob: max(9px, 0.17em);
+  --over: max(-0.2em, -32px);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--highlight);
+}
+
+.start,
+.end {
+  position: absolute;
+  width: var(--line);
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.start {
+  left: 0;
+  top: var(--over);
+  bottom: 0;
+}
+
+.end {
+  left: 100%;
+  top: 0;
+  bottom: var(--over-end, var(--over));
+}
+
+.start::before,
+.end::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+.start::before {
+  bottom: calc(100% - 2px);
+}
+
+.end::before {
+  top: calc(100% - 2px);
+}
+
+.slow {
+  --sweep: 1.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.fast {
+  --sweep: 0.5s ease-out both;
+}
+
+.slow .fill,
+.fast .fill {
+  animation: fill var(--sweep);
+}
+
+.slow .end,
+.fast .end {
+  animation: drag var(--sweep);
+}
+
+@keyframes fill {
+  0%,
+  14% {
+    right: 100%;
+  }
+  100% {
+    right: 0;
+  }
+}
+
+@keyframes drag {
+  0%,
+  14% {
+    left: 0;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slow .fill,
+  .slow .end,
+  .fast .fill,
+  .fast .end {
+    animation: none;
+  }
+}
+
+@media print {
+  .selection {
+    display: none;
+  }
+}

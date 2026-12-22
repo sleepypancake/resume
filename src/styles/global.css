@@ -1,48 +1,23 @@
 /* ─── Design tokens ─────────────────────────────────────────────
-   Warm paper + ink, one vermilion accent. Literata for display,
-   Onest for text, JetBrains Mono for small labels — all with Cyrillic. */
+   Light grey page, graphite text, one blue accent and its pale
+   highlight. Noto Sans for display, Roboto for text — both with
+   Cyrillic. */
 
 :root {
-  --paper: #f4f1ea;
-  --paper-raised: #fbf9f4;
-  --paper-sunk: #ebe6da;
-  --ink: #1c1b18;
-  --ink-2: #514d45;
-  --ink-3: #85806f;
-  --rule: #d9d2c3;
-  --rule-strong: #1c1b18;
-  --accent: #c2461f;
-  --accent-soft: rgb(194 70 31 / 0.1);
-  --on-accent: #fff8f2;
-  --ok: #3f8f5a;
+  --paper: #f5f5f5;
+  --ink: #3b393a;
+  --muted: #6b686a;
+  --rule: #909195;
+  --edge: #e1e1e3;
+  --accent: #2732bc;
+  --highlight: #c7e1fc;
 
-  --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Noto Sans', system-ui, sans-serif;
+  --font-text: 'Roboto', system-ui, sans-serif;
 
-  --container: 1120px;
-  --gutter: clamp(20px, 5vw, 48px);
   --nav-h: 64px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --paper: #141311;
-  --paper-raised: #1b1a17;
-  --paper-sunk: #201e1a;
-  --ink: #eee9de;
-  --ink-2: #b3ad9f;
-  --ink-3: #7f796b;
-  --rule: #2f2c26;
-  --rule-strong: #eee9de;
-  --accent: #ff7a4f;
-  --accent-soft: rgb(255 122 79 / 0.12);
-  --on-accent: #1a0d07;
-  --ok: #6cc489;
-
-  color-scheme: dark;
 }
 
 /* ─── Base ──────────────────────────────────────────────────── */
@@ -55,21 +30,18 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+  scroll-padding-top: var(--nav-h);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 h1,
@@ -92,26 +64,52 @@ a {
   text-decoration: none;
 }
 
+strong {
+  font-weight: 500;
+}
+
 button {
   font: inherit;
   color: inherit;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--highlight);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
+/* Full-width block whose content stays within 1320px. */
 .container {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding-right: max(20px, 4vw, 50% - 660px);
+  padding-left: max(20px, 4vw, 50% - 660px);
+}
+
+.lead {
+  max-width: 760px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.4;
+}
+
+.caret {
+  position: relative;
+  display: inline-block;
+  width: 0.08em;
+  min-width: 2px;
+  height: 1.1em;
+  margin-left: 0.08em;
+  vertical-align: -0.18em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .visually-hidden {
@@ -119,21 +117,12 @@ button {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* ─── Reveal on scroll ──────────────────────────────────────── */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.print-only {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,41 +130,43 @@ button {
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .caret {
+    animation: none;
   }
 }
 
-/* ─── Print: one clean light document, no chrome ────────────── */
+/* ─── Print: a plain résumé without the first screen or chrome ─ */
 
 @media print {
-  :root,
-  :root[data-theme='dark'] {
+  :root {
     --paper: #fff;
-    --paper-raised: #fff;
-    --paper-sunk: #fff;
-    --ink: #111;
-    --ink-2: #333;
-    --ink-3: #666;
+    --ink: #1d1c1d;
+    --muted: #555;
     --rule: #ccc;
-    --rule-strong: #111;
-    --accent: #b23a17;
-    color-scheme: light;
   }
 
   @page {
-    margin: 14mm 12mm;
+    margin: 14mm 15mm;
   }
 
   body {
-    font-size: 11pt;
+    font-size: 10pt;
+    line-height: 1.45;
   }
 
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+  .container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .lead {
+    max-width: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .print-only {
+    display: block;
   }
 
   .no-print {

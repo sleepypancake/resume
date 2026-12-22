@@ -1,34 +1,32 @@
-import type { ReactNode } from 'react';
-import { Reveal } from './Reveal';
+import { useState, type ReactNode } from 'react';
+import { useOnEnter } from '../hooks/useOnEnter';
+import { useReducedMotion } from '../hooks/useMediaQuery';
+import { Selection } from './Selection';
 import styles from './Section.module.css';
 
 interface SectionProps {
   id: string;
-  index: number;
-  eyebrow: string;
   title: string;
   children: ReactNode;
 }
 
-/** A numbered chapter: label column on the left, content on the right. */
-export function Section({ id, index, eyebrow, title, children }: SectionProps) {
+/** A page section whose heading gets "selected" as it scrolls into view, and again on hover. */
+export function Section({ id, title, children }: SectionProps) {
   const headingId = `${id}-title`;
+  const reduced = useReducedMotion();
+  const [sweeping, setSweeping] = useState(false);
+  const sweep = () => setSweeping(!reduced);
+  const ref = useOnEnter<HTMLHeadingElement>(sweep, 0.6);
+
   return (
-    <section id={id} className={styles.section} aria-labelledby={headingId}>
-      <div className={`container ${styles.grid}`}>
-        <div className={styles.aside} aria-hidden="true">
-          <span className={styles.index}>{String(index).padStart(2, '0')}</span>
-          <span>{eyebrow}</span>
-        </div>
-        <div className={styles.body}>
-          <Reveal>
-            <h2 id={headingId} className={styles.title}>
-              {title}
-            </h2>
-          </Reveal>
-          {children}
-        </div>
+    <section id={id} className={`container ${styles.section}`} aria-labelledby={headingId}>
+      <div className={styles.head}>
+        <h2 ref={ref} id={headingId} className={styles.title} onMouseEnter={sweep}>
+          <Selection sweep={sweeping ? 'slow' : undefined} onSweepEnd={() => setSweeping(false)} />
+          <span className={styles.text}>{title}</span>
+        </h2>
       </div>
+      {children}
     </section>
   );
 }

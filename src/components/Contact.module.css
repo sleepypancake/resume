@@ -1,85 +1,67 @@
 .text {
-  max-width: 60ch;
-  font-size: 17px;
-  color: var(--ink-2);
+  margin-bottom: 32px;
 }
 
-.list {
-  margin-top: 40px;
-  border-top: 1px solid var(--rule-strong);
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1vw, 12px);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 24px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--rule);
-  transition: color 0.25s, padding 0.35s var(--ease-out);
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 clamp(10px, 3.4vw, 26px);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  font-size: min(17px, 4.8vw);
+  color: var(--accent);
+  transition: background-color 0.2s;
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+.button:hover {
+  background: var(--highlight);
 }
 
-.value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--font-serif);
-  font-size: clamp(20px, 2.6vw, 30px);
-  letter-spacing: -0.015em;
+.button:first-child {
+  background: var(--accent);
+  color: var(--paper);
 }
 
-.arrow {
-  font-size: 20px;
-  color: var(--ink-3);
-  transition: transform 0.35s var(--ease-out), color 0.25s;
+.button:first-child:hover {
+  background: #1f28a0;
 }
 
-.row:hover {
-  padding-left: 12px;
+.pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.pdf:hover {
   color: var(--accent);
 }
 
-.row:hover .arrow {
-  color: var(--accent);
-  transform: translateX(4px);
+.pdf svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@media (max-width: 720px) {
-  .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
-  }
-
-  .label {
-    grid-column: 1 / -1;
-  }
-}
-
-@media print {
-  .text {
-    font-size: 10.5pt;
-  }
-
-  .list {
-    margin-top: 5mm;
-  }
-
-  .row {
-    padding: 2.5mm 0;
-  }
-
-  .value {
-    font-size: 12pt;
-  }
-
-  .arrow {
-    display: none;
-  }
+.updated {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
 }
